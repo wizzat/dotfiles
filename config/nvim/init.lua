@@ -24,7 +24,7 @@ require("lazy").setup({
     config = function()
       require("mason").setup()
       require("mason-lspconfig").setup({
-        ensure_installed = { "pyright", "lua_ls", "gopls", "rust_analyzer", "clangd", "tsserver" },
+        ensure_installed = { "pyright", "lua_ls", "gopls", "rust_analyzer", "clangd", "ts_ls" },
         automatic_installation = true,
       })
 
@@ -32,9 +32,9 @@ require("lazy").setup({
       local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
       -- Configure language servers
-      local servers = { "pyright", "lua_ls", "gopls", "rust_analyzer", "clangd", "tsserver" }
+      local servers = { "pyright", "lua_ls", "gopls", "rust_analyzer", "clangd", "ts_ls" }
       for _, lsp in ipairs(servers) do
-        lspconfig[lsp].setup({ capabilities = capabilities })
+        vim.lsp.config[lsp] = { capabilities = capabilities }
       end
 
       -- LSP keymaps
@@ -147,13 +147,28 @@ require("lazy").setup({
       require('lualine').setup()
     end,
   },
+
+  -- Telescope for fuzzy finding
+  {
+    "nvim-telescope/telescope.nvim",
+    tag = "0.1.8",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = function()
+      require('telescope').setup()
+      -- Buffer explorer replacement
+      vim.keymap.set('n', '<leader>be', ':Telescope buffers<CR>')
+      -- Additional useful telescope mappings
+      vim.keymap.set('n', '<leader>ff', ':Telescope find_files<CR>')
+      vim.keymap.set('n', '<leader>fg', ':Telescope live_grep<CR>')
+    end,
+  },
 })
 
 -- Basic Neovim settings (converted from init.vim)
 vim.opt.mouse = 'a'
 vim.opt.number = true
 vim.opt.hidden = true
-vim.opt.pastetoggle = '<F12>'
+-- Removed deprecated pastetoggle option
 vim.opt.ruler = true
 vim.opt.showcmd = true
 vim.opt.showmatch = true
@@ -181,7 +196,7 @@ vim.api.nvim_create_user_command('W', 'write', {})
 -- Custom mappings for external tools (keeping your workflow)
 vim.keymap.set('n', ',wt', ':!~/work/shell/wailing_tritespace.py<CR>')
 vim.keymap.set('n', ',fs', ':!~/work/shell/format_sql_block.pl<CR>')
-vim.keymap.set('n', ',q', ':!~/work/shell/quote.pl<CR>')
+vim.keymap.set('n', ',q', ':!~/work/shell/quote.sh<CR>')
 vim.keymap.set('n', ',a', ':!~/work/shell/tableize.pl<CR>,wt<CR>')
 
 -- Text surrounding mappings

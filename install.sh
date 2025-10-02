@@ -13,9 +13,9 @@ replace ~/work/dotfiles/gitignore_global ~/.gitignore_global
 replace ~/work/dotfiles/gitconfig ~/.gitconfig
 replace ~/work/dotfiles/ackrc ~/.ackrc
 replace ~/work/dotfiles/psqlrc ~/.psqlrc
-replace ~/work/dotfiles/config ~/.config
 replace ~/work/dotfiles/screenrc ~/.screenrc
 
+mkdir -p ~/.config
 mkdir -p ~/.config/nvim
 replace ~/work/dotfiles/config/nvim/init.lua ~/.config/nvim/init.lua
 replace ~/work/dotfiles/config/pep8 ~/.config/pep8
