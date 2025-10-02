@@ -1,0 +1,13 @@
+# Patterns not automatically excluded by fd (from fnrc)
+# fd already handles: .git, .svn, .hg, .pyc, .class, .tox via VCS ignore
+
+# Build/library directories
+/lib/
+/target/
+
+# Vim temporary files
+*.swp
+*.swo
+
+# Python package markers (if you want to exclude them)
+__init__.py
